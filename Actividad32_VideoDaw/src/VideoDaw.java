@@ -62,10 +62,11 @@ public class VideoDaw {
         IO.println("Introduce el Numero de socio");
         String NumSocio = sc.nextLine();
         IO.println("Introduce el ID de la pelicula");
-        int Id = sc.nextInt();
+        int IdPeli = sc.nextInt();
         for (int i = 0; i < VideoDaw.PeliculasRegistradas.length; i++) {
-            if (VideoDaw.PeliculasRegistradas[i].equals(Id)){
-                Pelicula.setAlquilada(true);
+            if (VideoDaw.PeliculasRegistradas[i].getId() == IdPeli && VideoDaw.PeliculasRegistradas[i].getIsIsAlquilada() == false){
+                VideoDaw.PeliculasRegistradas[i].setIsAlquilada(true);
+                IO.print("Pelicula Alquilada");
             }
         }
     }
@@ -75,12 +76,11 @@ public class VideoDaw {
         IO.println("Introduce el Numero de socio");
         String NumSocio = sc.nextLine();
         IO.println("Introduce el ID de la pelicula");
-        int Id = sc.nextInt();
+        int IdPeli = sc.nextInt();
         for (int i = 0; i < VideoDaw.PeliculasRegistradas.length; i++) {
-            if (VideoDaw.PeliculasRegistradas[i].equals(Id)){
-                Pelicula.setAlquilada(false);
-            }else{
-                IO.print("La pelicula no esta alquilada");
+            if (VideoDaw.PeliculasRegistradas[i].getId() == IdPeli && VideoDaw.PeliculasRegistradas[i].getIsIsAlquilada() == true){
+                VideoDaw.PeliculasRegistradas[i].setIsAlquilada(false);
+                IO.print("Pelicula devuelta");
             }
         }
     }
@@ -112,3 +112,4 @@ public class VideoDaw {
         }
     }
 }
+

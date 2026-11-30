@@ -9,7 +9,7 @@ public class Pelicula {
     private LocalDate fecha;
     private LocalDate fechabaja;
     private LocalDateTime fechaalquiler;
-    private static boolean IsAlquilada;
+    public static boolean IsAlquilada;
 
     public Pelicula(int ID, String titulo, Genero genero) {
         this.Id = Id;
@@ -20,6 +20,18 @@ public class Pelicula {
         this.fechaalquiler = LocalDateTime.now();
         IsAlquilada = false;
 
+    }
+
+    public static int getId() {
+        return Id;
+    }
+
+    public static void setIsAlquilada(boolean isAlquilada) {
+        IsAlquilada = isAlquilada;
+    }
+
+    public static boolean getIsIsAlquilada() {
+        return IsAlquilada;
     }
 
     public String infoPeli() {
