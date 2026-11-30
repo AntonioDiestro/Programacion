@@ -9,7 +9,7 @@ public class Pelicula {
     private LocalDate fecha;
     private LocalDate fechabaja;
     private LocalDateTime fechaalquiler;
-    private boolean IsAlquilada;
+    private static boolean IsAlquilada;
 
     public Pelicula(int ID, String titulo, Genero genero) {
         this.Id = Id;
@@ -33,7 +33,7 @@ public class Pelicula {
     }
 
 
-    }
+}
 
 /*
 

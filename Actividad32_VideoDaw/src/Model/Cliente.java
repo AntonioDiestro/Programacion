@@ -20,5 +20,7 @@ public class Cliente {
     this.FechaBaja = null;
     PeliculasAlquiladas = new Pelicula[100];
     }
+
+
 }
 
