@@ -3,13 +3,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Pelicula {
-    public static int Id;
+    private  int Id;
     private String titulo;
     private Genero genero;
     private LocalDate fecha;
     private LocalDate fechabaja;
     private LocalDateTime fechaalquiler;
-    public static boolean IsAlquilada;
+    private boolean IsAlquilada;
 
     public Pelicula(int ID, String titulo, Genero genero) {
         this.Id = Id;
@@ -22,15 +22,15 @@ public class Pelicula {
 
     }
 
-    public static int getId() {
+    public int getId(){
         return Id;
     }
 
-    public static void setIsAlquilada(boolean isAlquilada) {
+    public void setIsAlquilada(boolean isAlquilada) {
         IsAlquilada = isAlquilada;
     }
 
-    public static boolean getIsIsAlquilada() {
+    public boolean getIsIsAlquilada(){
         return IsAlquilada;
     }
 
