@@ -3,19 +3,19 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Pelicula {
-    private  int Id;
-    private String titulo;
-    private Genero genero;
-    private LocalDate fecha;
+    private final int Id;
+    private final String titulo;
+    private final Genero genero;
+    private final LocalDate fecha;
     private LocalDate fechabaja;
     private LocalDateTime fechaalquiler;
     private boolean IsAlquilada;
 
-    public Pelicula(int ID, String titulo, Genero genero) {
+    public Pelicula(int Id, String titulo, Genero genero) {
         this.Id = Id;
         this.titulo = titulo;
         this.genero = genero;
-        this.fecha = fecha;
+        this.fecha = LocalDate.now();;
         this.fechabaja = null;
         this.fechaalquiler = LocalDateTime.now();
         IsAlquilada = false;

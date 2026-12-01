@@ -5,7 +5,6 @@ import Model.Pelicula;
 import java.time.LocalDate;
 import java.util.Scanner;
 
-
 public class VideoDaw {
     private String CIF;
     private String Direccion;
@@ -25,31 +24,35 @@ public class VideoDaw {
         this.clientesactuales = 0;
     }
 
-    public void RegistrarPeli(int Id, String titulo, Genero genero) {
-        this.PeliculasRegistradas[peliculasactuales] = new Pelicula(Id, titulo, genero);
-        peliculasactuales++;
-        IO.print("Pelicula añadida con exito");
-    }
-
+    /*--------------Peliculas------------------------*/
     public void VerPelis(){
         for (int i = 0; i < PeliculasRegistradas.length; i++) {
             IO.print(this.PeliculasRegistradas[i]);
         }
     }
 
-    public void CrearCliente(String DNI, String Nombre, String NumSocio, String Direccion, LocalDate FechaNacimiento) {
-        this.ClientesRegistrados[clientesactuales] = new Cliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
+    public void RegistrarPeli(int Id, String titulo, Genero genero) {
+        this.PeliculasRegistradas[peliculasactuales] = new Pelicula(Id, titulo, genero);
+        peliculasactuales++;
+        IO.print("Pelicula añadida con exito");
     }
 
-    public void AlquilarPeli(int Id) {
+    public void AlquilarPeli(int Id, String NumSocio) {
         for (int i = 0; i < PeliculasRegistradas.length; i++) {
             if (this.PeliculasRegistradas[i] != null) {
                 if (this.PeliculasRegistradas[i].getId() == Id && !this.PeliculasRegistradas[i].getIsIsAlquilada()) {
                     this.PeliculasRegistradas[i].setIsAlquilada(true);
                     IO.print("Pelicula Alquilada");
+                    for (int e = 0; e < ClientesRegistrados.length; e++) {
+                        if (this.ClientesRegistrados[e].getNumSocio().equals(NumSocio)){
+                            //Almacenar alquiler en array del cliente
+                        }
+                    }
+                }else if (this.PeliculasRegistradas[i].getId() == Id && this.PeliculasRegistradas[i].getIsIsAlquilada()){
+                    IO.println("La pelicula ya esta alquilada");
+                }else {
+                    IO.println("La pelicula no existe");
                 }
-            } else {
-                IO.print("No encontrada");
             }
         }
     }
@@ -59,16 +62,6 @@ public class VideoDaw {
             if (this.PeliculasRegistradas[i].getId() == Id && this.PeliculasRegistradas[i].getIsIsAlquilada()){
                 this.PeliculasRegistradas[i].setIsAlquilada(false);
                 IO.print("Pelicula devuelta");
-            }
-        }
-    }
-
-    public void BajaCliente(String NumSocio) {
-        for (int i = 0; i < this.ClientesRegistrados.length; i++) {
-            if (this.ClientesRegistrados[i].equals(NumSocio)){
-                this.ClientesRegistrados[i] = null;
-            }else{
-                IO.print("El cliente no esta registrado");
             }
         }
     }
@@ -83,5 +76,35 @@ public class VideoDaw {
             }
         }
     }
+
+    /*-----------------------------------Clientes-------------------------------------*/
+
+    public void VerClientes(){
+        for (int i = 0; i < ClientesRegistrados.length; i++) {
+            IO.print(this.ClientesRegistrados[i]);
+        }
+    }
+
+    public void CrearCliente(String DNI, String Nombre, String NumSocio, String Direccion, LocalDate FechaNacimiento) {
+        for (int i = 0; i < ClientesRegistrados.length; i++)
+            if (this.ClientesRegistrados[i] != null && this.ClientesRegistrados[i].getDNI().equals(DNI)) {
+                IO.println("El cliente ya esta registrado");
+                return;
+            }
+        this.ClientesRegistrados[clientesactuales] = new Cliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
+    }
+
+    public void BajaCliente(String DNI) {
+        for (int i = 0; i < this.ClientesRegistrados.length; i++) {
+            if (this.ClientesRegistrados[i].getDNI().equals(DNI)){
+                this.ClientesRegistrados[i] = null;
+                this.clientesactuales--;
+            }else{
+                IO.print("El cliente no esta registrado");
+            }
+        }
+    }
+
+
 }
 

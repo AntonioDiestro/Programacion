@@ -3,11 +3,11 @@ package Model;
 import java.time.LocalDate;
 
 public class Cliente {
-    private String DNI;
-    private String Nombre;
+    private final String DNI;
+    private final String Nombre;
     private String NumSocio;
     private String Direccion;
-    private LocalDate FechaNacimiento;
+    private final LocalDate FechaNacimiento;
     private LocalDate FechaBaja;
     private Pelicula[] PeliculasAlquiladas;
 
@@ -18,9 +18,15 @@ public class Cliente {
     this.Direccion = Direccion;
     this.FechaNacimiento = FechaNacimiento;
     this.FechaBaja = null;
-    PeliculasAlquiladas = new Pelicula[100];
+    this.PeliculasAlquiladas = new Pelicula[100];
     }
 
+    public String getNumSocio() {
+        return NumSocio;
+    }
 
+    public String getDNI() {
+        return DNI;
+    }
 }
 

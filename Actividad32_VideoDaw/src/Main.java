@@ -1,6 +1,6 @@
 import Model.Cliente;
-import Model.Genero;
 import Model.Pelicula;
+import Model.Genero;
 
 
 import java.util.Scanner;
@@ -23,8 +23,6 @@ void main() {
     IO.println("Introduce la Direccion");
     String DireccionVideoClub = sc.nextLine();
     VideoDaw V1 = new VideoDaw(CIF, DireccionVideoClub);
-
-    Pelicula p1 = new Pelicula(1,"Pelicula1", Genero.TERROR);
 
         do {
 
@@ -81,7 +79,7 @@ void main() {
                     IO.println("Introduce la Direccion");
                     String Direccion = sc.nextLine();
                     sc = new Scanner(System.in);
-                    IO.println("Introduce la fecha de nacimiento");
+                    IO.println("Introduce la fecha de nacimiento (AAAA-MM-DD)");
                     LocalDate FechaNacimiento = LocalDate.parse(sc.nextLine());
                     V1.CrearCliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
                     break;
@@ -92,13 +90,11 @@ void main() {
                     NumSocio = sc.nextLine();
                     IO.println("Introduce el ID de la pelicula");
                     Id = sc.nextInt();
-                    V1.AlquilarPeli(Id);
+                    V1.AlquilarPeli(Id, NumSocio);
                     break;
 
                 case 5:
                     sc = new Scanner(System.in);
-                    IO.println("Introduce el Numero de socio");
-                    NumSocio = sc.nextLine();
                     IO.println("Introduce el ID de la pelicula");
                     Id = sc.nextInt();
                     V1.DevolverPeli(Id);
@@ -119,7 +115,7 @@ void main() {
                     break;
 
                 case 8:
-                    V1.VerPelis();
+                    V1.VerClientes();
                     break;
             }
 
