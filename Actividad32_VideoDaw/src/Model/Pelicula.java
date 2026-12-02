@@ -15,22 +15,31 @@ public class Pelicula {
         this.Id = Id;
         this.titulo = titulo;
         this.genero = genero;
-        this.fecha = LocalDate.now();;
+        this.fecha = LocalDate.now();
+        ;
         this.fechabaja = null;
         this.fechaalquiler = LocalDateTime.now();
         IsAlquilada = false;
 
     }
 
-    public int getId(){
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public int getId() {
         return Id;
+    }
+
+    public Genero getGenero() {
+        return genero;
     }
 
     public void setIsAlquilada(boolean isAlquilada) {
         IsAlquilada = isAlquilada;
     }
 
-    public boolean getIsIsAlquilada(){
+    public boolean getIsIsAlquilada() {
         return IsAlquilada;
     }
 
@@ -43,7 +52,6 @@ public class Pelicula {
         sb.append("¿Alquilada?: " + IsAlquilada + "\n");
         return sb.toString();
     }
-
 
 }
 

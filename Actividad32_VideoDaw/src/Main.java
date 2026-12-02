@@ -12,13 +12,15 @@ void main() {
     VideoDaw[] VideoClubs = new VideoDaw[10];
 
 
-    final String ComprobarCIF = "[A-Z]{1}[0-9]{8}";
+    final String PatronCIF = "[A-Z]{1}[0-9]{8}";
+    final String PatronNumSocio = "[S]{1}[1-9]{1,}";
+    final String PatronDNI = "[0-9]{8}[A-Z]{1}";
     DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-        int opcion = 0;
+    int opcion = 0;
+
     Scanner sc = new Scanner(System.in);
-    IO.println("Introduce el CIF");
-    String CIF = sc.nextLine();
+    String CIF = MiUtils.ComprobarPatron(PatronCIF,"Introduce el CIF");
     sc = new Scanner(System.in);
     IO.println("Introduce la Direccion");
     String DireccionVideoClub = sc.nextLine();
@@ -52,9 +54,7 @@ void main() {
                     break;
 
                 case 2:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el ID");
-                    int Id = sc.nextInt();
+
                     sc = new Scanner(System.in);
                     IO.println("Introduce el titulo");
                     String titulo = sc.nextLine();
@@ -62,42 +62,42 @@ void main() {
                     IO.println("Introduce el Genero (Terror, Aventura)");
                     String generoTexto = sc.nextLine();
                     Genero Genero = Model.Genero.valueOf(generoTexto.toUpperCase());
-                    V1.RegistrarPeli(Id, titulo, Genero);
+                    V1.RegistrarPeli(titulo, Genero);
                     break;
 
                 case 3:
                     sc = new Scanner(System.in);
-                    IO.println("Introduce el DNI");
-                    String DNI = sc.nextLine();
+                    String DNI = MiUtils.ComprobarPatron(PatronDNI,"Introduce el DNI");
                     sc = new Scanner(System.in);
                     IO.println("Introduce el Nombre y apellidos");
                     String Nombre = sc.nextLine();
                     sc = new Scanner(System.in);
-                    IO.println("Introduce el Numero de socio");
-                    String NumSocio = sc.nextLine();
-                    sc = new Scanner(System.in);
+                    String NumSocio = null;
                     IO.println("Introduce la Direccion");
                     String Direccion = sc.nextLine();
                     sc = new Scanner(System.in);
                     IO.println("Introduce la fecha de nacimiento (AAAA-MM-DD)");
                     LocalDate FechaNacimiento = LocalDate.parse(sc.nextLine());
-                    V1.CrearCliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
+                    V1.CrearCliente(DNI, Nombre, Direccion, FechaNacimiento);
                     break;
 
                 case 4:
                     sc = new Scanner(System.in);
                     IO.println("Introduce el Numero de socio");
                     NumSocio = sc.nextLine();
-                    IO.println("Introduce el ID de la pelicula");
-                    Id = sc.nextInt();
-                    V1.AlquilarPeli(Id, NumSocio);
+                    sc = new Scanner(System.in);
+                    IO.println("Introduce el titulo");
+                    titulo = sc.nextLine();
+                    titulo = titulo.toUpperCase();
+                    V1.AlquilarPeli(titulo, NumSocio);
                     break;
 
                 case 5:
                     sc = new Scanner(System.in);
-                    IO.println("Introduce el ID de la pelicula");
-                    Id = sc.nextInt();
-                    V1.DevolverPeli(Id);
+                    IO.println("Introduce el titulo");
+                    titulo = sc.nextLine();
+                    titulo = titulo.toUpperCase();
+                    V1.DevolverPeli(titulo);
                     break;
 
                 case 6:
@@ -109,14 +109,14 @@ void main() {
 
                 case 7:
                     sc = new Scanner(System.in);
-                    IO.println("Introduce el Id de la pelicula");
-                    Id = sc.nextInt();
-                    V1.BajaPeli(Id);
+                    IO.println("Introduce el titulo");
+                    titulo = sc.nextLine();
+                    titulo = titulo.toUpperCase();
+                    V1.BajaPeli(titulo);
                     break;
 
                 case 8:
-                    V1.VerClientes();
-                    break;
+
             }
 
         }while (opcion != 9) ;

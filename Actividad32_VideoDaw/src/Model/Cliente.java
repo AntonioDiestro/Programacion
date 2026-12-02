@@ -10,15 +10,17 @@ public class Cliente {
     private final LocalDate FechaNacimiento;
     private LocalDate FechaBaja;
     private Pelicula[] PeliculasAlquiladas;
+    private int Contadorpelis;
 
     public Cliente(String DNI, String Nombre, String NumSocio, String Direccion, LocalDate FechaNacimiento) {
-    this.DNI = DNI;
-    this.Nombre = Nombre;
-    this.NumSocio = NumSocio;
-    this.Direccion = Direccion;
-    this.FechaNacimiento = FechaNacimiento;
-    this.FechaBaja = null;
-    this.PeliculasAlquiladas = new Pelicula[100];
+        this.DNI = DNI;
+        this.Nombre = Nombre;
+        this.NumSocio = NumSocio;
+        this.Direccion = Direccion;
+        this.FechaNacimiento = FechaNacimiento;
+        this.FechaBaja = null;
+        this.PeliculasAlquiladas = new Pelicula[100];
+        this.Contadorpelis = 0;
     }
 
     public String getNumSocio() {
@@ -28,5 +30,9 @@ public class Cliente {
     public String getDNI() {
         return DNI;
     }
-}
 
+    public void Alquiler( int Id, String titulo, Genero genero){
+        this.PeliculasAlquiladas[Contadorpelis] = new Pelicula(Id, titulo, genero);
+
+    }
+}
