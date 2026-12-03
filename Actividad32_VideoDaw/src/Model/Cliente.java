@@ -1,6 +1,10 @@
 package Model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Period;
+
+import static java.time.Period.between;
 
 public class Cliente {
     private final String DNI;
@@ -31,8 +35,11 @@ public class Cliente {
         return DNI;
     }
 
-    public void Alquiler( int Id, String titulo, Genero genero){
-        this.PeliculasAlquiladas[Contadorpelis] = new Pelicula(Id, titulo, genero);
 
+
+    public void Alquiler( int Id, String titulo, Genero genero, LocalDateTime fechaalquiler){
+        fechaalquiler = LocalDateTime.now();
+        this.PeliculasAlquiladas[Contadorpelis] = new Pelicula(Id, titulo, genero, fechaalquiler);
     }
+
 }

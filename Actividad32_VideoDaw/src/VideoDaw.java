@@ -2,7 +2,10 @@ import Model.Genero;
 import Model.Pelicula;
 import Model.Cliente;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Period;
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -38,7 +41,8 @@ public class VideoDaw {
 
     public void RegistrarPeli(String titulo, Genero genero) {
         int Id = this.peliculasactuales;
-        this.PeliculasRegistradas[peliculasactuales] = new Pelicula(Id, titulo, genero);
+        LocalDateTime fechaalquiler = null;
+        this.PeliculasRegistradas[peliculasactuales] = new Pelicula(Id, titulo, genero, fechaalquiler);
         peliculasactuales++;
         IO.print("Pelicula añadida con exito");
     }
@@ -53,7 +57,8 @@ public class VideoDaw {
                         if (this.ClientesRegistrados[e].getNumSocio().equals(NumSocio)){
                             int Id = this.PeliculasRegistradas[i].getId();
                             Genero genero = this.PeliculasRegistradas[i].getGenero();
-                            this.ClientesRegistrados[e].Alquiler(Id ,titulo, genero);
+                            LocalDateTime fechaalquiler = LocalDateTime.now();
+                            this.ClientesRegistrados[e].Alquiler(Id ,titulo, genero, fechaalquiler);
                         }
                     }
                 }else if (this.PeliculasRegistradas[i].getTitulo().equalsIgnoreCase(titulo) && this.PeliculasRegistradas[i].getIsIsAlquilada()){
@@ -69,7 +74,16 @@ public class VideoDaw {
         for (int i = 0; i < PeliculasRegistradas.length; i++) {
             if (this.PeliculasRegistradas[i].getTitulo().equalsIgnoreCase(titulo)&& this.PeliculasRegistradas[i].getIsIsAlquilada()){
                 this.PeliculasRegistradas[i].setIsAlquilada(false);
-                IO.print("Pelicula devuelta");
+                Duration TiempoAlquiler = Duration.between(this.PeliculasRegistradas[i].getFechaalquiler(), LocalDateTime.now());
+                int horas = TiempoAlquiler.toHoursPart();
+                if (horas < 48){
+                    IO.println("Tiempo excedido");
+                    IO.print("Pelicula devuelta");
+                }else{
+                    IO.print("Pelicula devuelta");
+                }
+            }else{
+                IO.println("La pelicula no esta alquilada");
             }
         }
     }
@@ -87,14 +101,26 @@ public class VideoDaw {
 
     /*-----------------------------------Clientes-------------------------------------*/
 
+    public void VerClientes(){
+        for (int i = 0; i < ClientesRegistrados.length; i++) {
+            IO.print(this.ClientesRegistrados[i]);
+        }
+    }
+
     public void CrearCliente(String DNI, String Nombre, String Direccion, LocalDate FechaNacimiento) {
-        for (int i = 0; i < ClientesRegistrados.length; i++)
+        for (int i = 0; i < ClientesRegistrados.length; i++) {
             if (this.ClientesRegistrados[i] != null && this.ClientesRegistrados[i].getDNI().equals(DNI)) {
                 IO.println("El cliente ya esta registrado");
                 return;
             }
-        String NumSocio = "S"+this.clientesactuales;
-        this.ClientesRegistrados[clientesactuales] = new Cliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
+            int edad = Period.between(FechaNacimiento, LocalDate.now()).getYears();
+            if (edad < 18) {
+                IO.print("Debe de ser mayor de edad para registrarse \n");
+                return;
+            }
+            String NumSocio = "S" + this.clientesactuales;
+            this.ClientesRegistrados[clientesactuales] = new Cliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
+        }
     }
 
     public void BajaCliente(String DNI) {

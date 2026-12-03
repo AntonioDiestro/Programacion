@@ -11,14 +11,13 @@ public class Pelicula {
     private LocalDateTime fechaalquiler;
     private boolean IsAlquilada;
 
-    public Pelicula(int Id, String titulo, Genero genero) {
+    public Pelicula(int Id, String titulo, Genero genero, LocalDateTime fechaalquiler) {
         this.Id = Id;
         this.titulo = titulo;
         this.genero = genero;
         this.fecha = LocalDate.now();
-        ;
         this.fechabaja = null;
-        this.fechaalquiler = LocalDateTime.now();
+        this.fechaalquiler = null;
         IsAlquilada = false;
 
     }
@@ -29,6 +28,10 @@ public class Pelicula {
 
     public int getId() {
         return Id;
+    }
+
+    public LocalDateTime getFechaalquiler() {
+        return fechaalquiler;
     }
 
     public Genero getGenero() {
@@ -43,7 +46,7 @@ public class Pelicula {
         return IsAlquilada;
     }
 
-    public String infoPeli() {
+    public String infoPeli(String Titulo) {
         StringBuilder sb = new StringBuilder();
         sb.append("ID: " + this.Id + "\n");
         sb.append("Titulo: " + this.titulo + "\n");

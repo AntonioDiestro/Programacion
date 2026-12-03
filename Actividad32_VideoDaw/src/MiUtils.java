@@ -33,10 +33,15 @@ public class MiUtils {
         return texto;
     }
 
+    /*
     public boolean EsMayorEdad(LocalDate fechaNacimiento) {
         int edad = Period.between(fechaNacimiento, LocalDate.now()).getYears();
-        return edad >= 18;
+        if (edad >= 18){
+            return fechaNacimiento;
+        };
     }
+    */
+
 }
 
 

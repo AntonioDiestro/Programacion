@@ -1,10 +1,7 @@
 import Model.Cliente;
 import Model.Pelicula;
 import Model.Genero;
-
-
 import java.util.Scanner;
-
 
 void main() {
 
@@ -20,107 +17,125 @@ void main() {
     int opcion = 0;
 
     Scanner sc = new Scanner(System.in);
-    String CIF = MiUtils.ComprobarPatron(PatronCIF,"Introduce el CIF");
+    String CIF = MiUtils.ComprobarPatron(PatronCIF, "Introduce el CIF");
     sc = new Scanner(System.in);
     IO.println("Introduce la Direccion");
     String DireccionVideoClub = sc.nextLine();
     VideoDaw V1 = new VideoDaw(CIF, DireccionVideoClub);
 
-        do {
+    do {
+        IO.println("1. Crear y registrar VideoClub en la franquicia.\n" +
+                "2. Registrar película en videoclub.\n" +
+                "3. Crear y registrar cliente en videoclub.\n" +
+                "4. Alquilar película.\n" +
+                "5. Devolver película.\n" +
+                "6. Dar de baja cliente.\n" +
+                "7. Dar de baja película.\n" +
+                "8. Salir. Termina el programa.\n" +
+                "9. Metodos");
 
-            IO.println("1. Crear y registrar VideoClub en la franquicia.\n" +
-                    "2. Registrar película en videoclub.\n" +
-                    "3. Crear y registrar cliente en videoclub.\n" +
-                    "4. Alquilar película.\n" +
-                    "5. Devolver película.\n" +
-                    "6. Dar de baja cliente.\n" +
-                    "7. Dar de baja película.\n" +
-                    "8. Salir. Termina el programa." );
+        sc = new Scanner(System.in);
 
-            sc = new Scanner(System.in);
+        opcion = sc.nextInt(); //Recibimos la eleccion de usuario
 
-            opcion = sc.nextInt(); //Recibimos la eleccion de usuario
+        switch (opcion) { //Creamos el switch de eleccion
 
-            switch (opcion) { //Creamos el switch de eleccion
+            case 1:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el CIF");
+                CIF = sc.nextLine();
+                sc = new Scanner(System.in);
+                IO.println("Introduce la Direccion");
+                DireccionVideoClub = sc.nextLine();
+                VideoClubs[contadorvideoclubs] = new VideoDaw(CIF, DireccionVideoClub);
+                break;
 
-                case 1:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el CIF");
-                    CIF = sc.nextLine();
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce la Direccion");
-                    DireccionVideoClub = sc.nextLine();
-                    VideoClubs[contadorvideoclubs] = new VideoDaw(CIF, DireccionVideoClub);
-                    break;
+            case 2:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el titulo");
+                String titulo = sc.nextLine();
+                titulo = titulo.toUpperCase();
+                IO.println("Introduce el Genero (Terror, Aventura)");
+                String generoTexto = sc.nextLine();
+                Genero Genero = Model.Genero.valueOf(generoTexto.toUpperCase());
+                V1.RegistrarPeli(titulo, Genero);
+                break;
 
-                case 2:
+            case 3:
+                sc = new Scanner(System.in);
+                String DNI = MiUtils.ComprobarPatron(PatronDNI, "Introduce el DNI");
+                sc = new Scanner(System.in);
+                IO.println("Introduce el Nombre y apellidos");
+                String Nombre = sc.nextLine();
+                sc = new Scanner(System.in);
+                String NumSocio = null;
+                IO.println("Introduce la Direccion");
+                String Direccion = sc.nextLine();
+                sc = new Scanner(System.in);
+                IO.println("Introduce la fecha de nacimiento (AAAA-MM-DD)");
+                LocalDate FechaNacimiento = LocalDate.parse(sc.nextLine());
+                V1.CrearCliente(DNI, Nombre, Direccion, FechaNacimiento);
+                break;
 
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el titulo");
-                    String titulo = sc.nextLine();
-                    titulo = titulo.toUpperCase();
-                    IO.println("Introduce el Genero (Terror, Aventura)");
-                    String generoTexto = sc.nextLine();
-                    Genero Genero = Model.Genero.valueOf(generoTexto.toUpperCase());
-                    V1.RegistrarPeli(titulo, Genero);
-                    break;
+            case 4:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el Numero de socio");
+                NumSocio = sc.nextLine();
+                sc = new Scanner(System.in);
+                IO.println("Introduce el titulo");
+                titulo = sc.nextLine();
+                titulo = titulo.toUpperCase();
+                V1.AlquilarPeli(titulo, NumSocio);
+                break;
 
-                case 3:
-                    sc = new Scanner(System.in);
-                    String DNI = MiUtils.ComprobarPatron(PatronDNI,"Introduce el DNI");
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el Nombre y apellidos");
-                    String Nombre = sc.nextLine();
-                    sc = new Scanner(System.in);
-                    String NumSocio = null;
-                    IO.println("Introduce la Direccion");
-                    String Direccion = sc.nextLine();
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce la fecha de nacimiento (AAAA-MM-DD)");
-                    LocalDate FechaNacimiento = LocalDate.parse(sc.nextLine());
-                    V1.CrearCliente(DNI, Nombre, Direccion, FechaNacimiento);
-                    break;
+            case 5:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el titulo");
+                titulo = sc.nextLine();
+                titulo = titulo.toUpperCase();
+                V1.DevolverPeli(titulo);
+                break;
 
-                case 4:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el Numero de socio");
-                    NumSocio = sc.nextLine();
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el titulo");
-                    titulo = sc.nextLine();
-                    titulo = titulo.toUpperCase();
-                    V1.AlquilarPeli(titulo, NumSocio);
-                    break;
+            case 6:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el Numero de socio");
+                NumSocio = sc.nextLine();
+                V1.BajaCliente(NumSocio);
+                break;
 
-                case 5:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el titulo");
-                    titulo = sc.nextLine();
-                    titulo = titulo.toUpperCase();
-                    V1.DevolverPeli(titulo);
-                    break;
+            case 7:
+                sc = new Scanner(System.in);
+                IO.println("Introduce el titulo");
+                titulo = sc.nextLine();
+                titulo = titulo.toUpperCase();
+                V1.BajaPeli(titulo);
+                break;
 
-                case 6:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el Numero de socio");
-                    NumSocio = sc.nextLine();
-                    V1.BajaCliente(NumSocio);
-                    break;
+            case 8:
+                IO.println("Saliendo de VideoDaw...");
 
-                case 7:
-                    sc = new Scanner(System.in);
-                    IO.println("Introduce el titulo");
-                    titulo = sc.nextLine();
-                    titulo = titulo.toUpperCase();
-                    V1.BajaPeli(titulo);
-                    break;
+            case 9:
+                IO.println("1. Ver Peliculas.\n" +
+                        "2. Ver Clientes.\n");
 
-                case 8:
+                int info = sc.nextInt(); //Recibimos la eleccion de usuario
+                switch (info) { //Creamos el switch de eleccion
+                    case 1:
+                        V1.VerPelis();
+                        break;
+                    case 2:
+                        V1.VerClientes();
+                        break;
+                }
 
-            }
+        }
 
-        }while (opcion != 9) ;
-    }
+    }while (opcion != 8) ;
+}
+
+public void CambiarVideoclub(String CIF){
+    for (int i = 0; i < VideoDaw.length; i++) {
+}
 
 
 
