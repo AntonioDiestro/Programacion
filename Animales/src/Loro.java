@@ -1,9 +1,11 @@
+import java.time.LocalDate;
+
 public class Loro extends Aves{
     protected String origen;
     protected boolean habla;
 
-    public Loro(String nombre, int edad, String estado, String pico, boolean vuela, String origen, boolean habla) {
-        super(nombre, edad, estado, pico, vuela);
+    public Loro(String nombre, int edad, String estado, LocalDate fecha_nacimiento, String pico, boolean vuela, String origen, boolean habla) {
+        super(nombre, edad, estado,fecha_nacimiento, pico, vuela);
         this.origen = origen;
         this.habla = habla;
     }

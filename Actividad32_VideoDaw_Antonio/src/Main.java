@@ -9,12 +9,14 @@ void main() {
     VideoDaw[] VideoClubs = new VideoDaw[10];
 
 
+
     final String PatronCIF = "[A-Z]{1}[0-9]{8}";
-    final String PatronNumSocio = "[S]{1}[1-9]{1,}";
+    final String PatronNumSocio = "[S]{1}[0-9]{0,9999}";
     final String PatronDNI = "[0-9]{8}[A-Z]{1}";
     DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     int opcion = 0;
+    Pelicula P1 = new Pelicula();
 
     Scanner sc = new Scanner(System.in);
     String CIF = MiUtils.ComprobarPatron(PatronCIF, "Introduce el CIF");
@@ -42,8 +44,7 @@ void main() {
 
             case 1:
                 sc = new Scanner(System.in);
-                IO.println("Introduce el CIF");
-                CIF = sc.nextLine();
+                CIF = MiUtils.ComprobarPatron(PatronCIF, "Introduce el CIF");
                 sc = new Scanner(System.in);
                 IO.println("Introduce la Direccion");
                 DireccionVideoClub = sc.nextLine();
@@ -79,8 +80,7 @@ void main() {
 
             case 4:
                 sc = new Scanner(System.in);
-                IO.println("Introduce el Numero de socio");
-                NumSocio = sc.nextLine();
+                NumSocio = MiUtils.ComprobarPatron(PatronNumSocio, "Introduce el numero de Socio");
                 sc = new Scanner(System.in);
                 IO.println("Introduce el titulo");
                 titulo = sc.nextLine();
@@ -98,8 +98,7 @@ void main() {
 
             case 6:
                 sc = new Scanner(System.in);
-                IO.println("Introduce el Numero de socio");
-                NumSocio = sc.nextLine();
+                NumSocio = MiUtils.ComprobarPatron(PatronNumSocio, "Introduce el numero de Socio");
                 V1.BajaCliente(NumSocio);
                 break;
 
@@ -113,29 +112,46 @@ void main() {
 
             case 8:
                 IO.println("Saliendo de VideoDaw...");
+                break;
 
             case 9:
-                IO.println("1. Ver Peliculas.\n" +
-                        "2. Ver Clientes.\n");
-
-                int info = sc.nextInt(); //Recibimos la eleccion de usuario
-                switch (info) { //Creamos el switch de eleccion
+                IO.println("1. Info Peli.\n" +
+                        "2. Info Cliente.\n");
+                int metodo = 0;
+                metodo = sc.nextInt();
+                switch (metodo) {
                     case 1:
-                        V1.VerPelis();
+                        sc = new Scanner(System.in);
+                        IO.println("Introduce el titulo");
+                        titulo = sc.nextLine();
+                        titulo = titulo.toUpperCase();
+                        IO.println(V1.InfoPeli(titulo));
                         break;
+
                     case 2:
-                        V1.VerClientes();
+                        sc = new Scanner(System.in);
+                        NumSocio = MiUtils.ComprobarPatron(PatronNumSocio, "Introduce el numero de Socio");
+                        IO.println(V1.InfoCliente(NumSocio));
                         break;
                 }
 
+
+
+
+
+
+
         }
+
 
     }while (opcion != 8) ;
 }
 
-public void CambiarVideoclub(String CIF){
-    for (int i = 0; i < VideoDaw.length; i++) {
-}
+
+
+
+
+
 
 
 

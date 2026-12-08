@@ -1,9 +1,11 @@
+import java.time.LocalDate;
+
 public class Canario extends Aves {
     protected String color;
     protected boolean canta;
 
-    public Canario (String nombre, int edad, String estado, String pico, boolean vuela, String origen, boolean habla) {
-        super(nombre, edad, estado, pico, vuela);
+    public Canario (String nombre, int edad, String estado, LocalDate fecha_nacimiento, String pico, boolean vuela, String origen, boolean habla) {
+        super(nombre, edad, estado,fecha_nacimiento, pico, vuela);
         this.color = color;
         this.canta = canta;
     }
@@ -19,5 +21,9 @@ public class Canario extends Aves {
         sb.append("Color: ").append(this.color).append("\n");
         sb.append("¿Canta?: ").append(this.canta).append("\n");
         return sb.toString();
+    }
+
+    public String volar() {
+        return this.vuela ? "SI" : "NO";
     }
 }

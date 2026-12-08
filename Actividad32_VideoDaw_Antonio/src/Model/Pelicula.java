@@ -3,10 +3,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Pelicula {
-    private final int Id;
-    private final String titulo;
-    private final Genero genero;
-    private final LocalDate fecha;
+    private int Id;
+    private String titulo;
+    private Genero genero;
+    private LocalDate fecha;
     private LocalDate fechabaja;
     private LocalDateTime fechaalquiler;
     private boolean IsAlquilada;
@@ -19,7 +19,9 @@ public class Pelicula {
         this.fechabaja = null;
         this.fechaalquiler = null;
         IsAlquilada = false;
+    }
 
+    public Pelicula() {
     }
 
     public String getTitulo() {
@@ -46,7 +48,7 @@ public class Pelicula {
         return IsAlquilada;
     }
 
-    public String infoPeli(String Titulo) {
+    public String infoPeli(String titulo) {
         StringBuilder sb = new StringBuilder();
         sb.append("ID: " + this.Id + "\n");
         sb.append("Titulo: " + this.titulo + "\n");

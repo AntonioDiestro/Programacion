@@ -1,9 +1,11 @@
+import java.time.LocalDate;
+
 public class Gato extends Animales {
     protected String color;
-    protected String pelolargo;
+    protected boolean pelolargo;
 
-    public Gato(String nombre, int edad, String estado, String color, String pelolargo) {
-        super(nombre, edad, estado);
+    public Gato(String nombre, int edad, String estado, LocalDate fecha_nacimiento, String color, boolean pelolargo) {
+        super(nombre, edad, estado, fecha_nacimiento);
         this.color = color;
         this.pelolargo = pelolargo;
     }

@@ -28,9 +28,28 @@ public class VideoDaw {
         this.clientesactuales = 0;
     }
 
+    public String infoVideoClub(String CIF) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("CIF: " + this.CIF + "\n");
+        sb.append("Direccion: " + this.Direccion + "\n");
+        sb.append("Fecha Alta: " + this.FechaAlta + "\n");
+        sb.append("Peliculas: " + this.peliculasactuales + "\n");
+        sb.append("Clientes: " + this.clientesactuales + "\n");
+        return sb.toString();
+    }
+
+
+
     public int getClientesactuales() {
         return clientesactuales;
     }
+
+    public String getCIF() {
+        return CIF;
+    }
+
+
+
 
     /*--------------Peliculas------------------------*/
     public void VerPelis(){
@@ -41,8 +60,7 @@ public class VideoDaw {
 
     public void RegistrarPeli(String titulo, Genero genero) {
         int Id = this.peliculasactuales;
-        LocalDateTime fechaalquiler = null;
-        this.PeliculasRegistradas[peliculasactuales] = new Pelicula(Id, titulo, genero, fechaalquiler);
+        this.PeliculasRegistradas[peliculasactuales] = new Pelicula (Id, titulo, genero, null);
         peliculasactuales++;
         IO.print("Pelicula añadida con exito");
     }
@@ -54,8 +72,9 @@ public class VideoDaw {
                     this.PeliculasRegistradas[i].setIsAlquilada(true);
                     IO.print("Pelicula Alquilada");
                     for (int e = 0; e < ClientesRegistrados.length; e++) {
-                        if (this.ClientesRegistrados[e].getNumSocio().equals(NumSocio)){
+                        if (this.ClientesRegistrados[e] != null && this.ClientesRegistrados[e].getNumSocio().equals(NumSocio) ){
                             int Id = this.PeliculasRegistradas[i].getId();
+                            titulo = this.PeliculasRegistradas[i].getTitulo();
                             Genero genero = this.PeliculasRegistradas[i].getGenero();
                             LocalDateTime fechaalquiler = LocalDateTime.now();
                             this.ClientesRegistrados[e].Alquiler(Id ,titulo, genero, fechaalquiler);
@@ -99,6 +118,28 @@ public class VideoDaw {
         }
     }
 
+    public String InfoPeli(String titulo) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < this.PeliculasRegistradas.length; i++) {
+            if (this.PeliculasRegistradas[i].getTitulo().equalsIgnoreCase(titulo) && this.PeliculasRegistradas[i] != null) {
+                sb.append(this.PeliculasRegistradas[i].infoPeli(titulo)).append("\n");
+                return sb.toString();
+            }
+        }
+        return sb.toString();
+    }
+
+    public String InfoCliente(String NumSocio) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < this.ClientesRegistrados.length; i++) {
+            if (this.ClientesRegistrados[i] != null && this.ClientesRegistrados[i].getNumSocio().equalsIgnoreCase(NumSocio)) {
+                sb.append(this.ClientesRegistrados[i].infoCliente(NumSocio)).append("\n");
+                return sb.toString();
+            }
+        }
+        return sb.toString();
+    }
+
     /*-----------------------------------Clientes-------------------------------------*/
 
     public void VerClientes(){
@@ -119,17 +160,18 @@ public class VideoDaw {
                 return;
             }
             String NumSocio = "S" + this.clientesactuales;
+            clientesactuales++;
             this.ClientesRegistrados[clientesactuales] = new Cliente(DNI, Nombre, NumSocio, Direccion, FechaNacimiento);
         }
     }
 
-    public void BajaCliente(String DNI) {
+    public void BajaCliente(String NumSocio) {
         for (int i = 0; i < this.ClientesRegistrados.length; i++) {
-            if (this.ClientesRegistrados[i].getDNI().equals(DNI)){
+            if (this.ClientesRegistrados[i] != null && this.ClientesRegistrados[i].getNumSocio().equals(NumSocio)){
                 this.ClientesRegistrados[i] = null;
                 this.clientesactuales--;
-            }else{
-                IO.print("El cliente no esta registrado");
+                IO.print("Cliente eliminado");
+                return;
             }
         }
     }

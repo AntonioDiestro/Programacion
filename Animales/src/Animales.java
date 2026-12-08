@@ -9,10 +9,11 @@ public abstract class Animales{
 
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-    public Animales(String nombre, int edad, String estado) {
+    public Animales(String nombre, int edad, String estado, LocalDate fecha_nacimiento) {
         this.nombre = nombre;
         this.edad = edad;
         this.estado = estado;
+        this.fecha_nacimiento = fecha_nacimiento;
     }
 
     @Override
@@ -32,4 +33,6 @@ public abstract class Animales{
     public LocalDate getFecha_nacimiento() {
         return fecha_nacimiento;
     }
+
+
 }

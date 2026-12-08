@@ -1,9 +1,11 @@
+import java.time.LocalDate;
+
 public class Perro extends Animales {
     protected String raza;
     protected boolean pulgas;
 
-    public Perro(String nombre, int edad, String estado, String raza, boolean pulgas) {
-        super(nombre, edad, estado);
+    public Perro(String nombre, int edad, String estado, LocalDate fecha_nacimiento, String raza, boolean pulgas) {
+        super(nombre, edad, estado,fecha_nacimiento);
         this.raza = raza;
         this.pulgas = pulgas;
     }
