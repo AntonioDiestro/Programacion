@@ -11,8 +11,11 @@ Aumentar tamaño array
 
  Registrar cliente
 
-Boolean registrado = .registrar(Parametros constructor);
+Int registrado = .registrar(Parametros constructor);
 IO.println("Registrado: " + registrado)
+
+Pelicula pelicula = new Pelicula(Parametros constructor);
+V1.registrarPelicula(pelicula);
 
  public boolean registrar(Cliente cliente) {
          boolean registrado = false;
