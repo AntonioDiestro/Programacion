@@ -133,9 +133,6 @@ void main() {
     }while (opcion != 8) ;
 }
 
-public void CambiarVideoclub(String CIF){
-    for (int i = 0; i < VideoDaw.length; i++) {
-}
 
 
 
