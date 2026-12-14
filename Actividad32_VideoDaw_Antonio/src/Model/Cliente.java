@@ -27,6 +27,16 @@ public class Cliente {
         this.Contadorpelis = 0;
     }
 
+    public String infoCliente(String NumSocio) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("DNI: " + this.DNI + "\n");
+        sb.append("Nombre: " + this.Nombre + "\n");
+        sb.append("Numero de Socio: " + this.NumSocio + "\n");
+        sb.append("Direccion: " + this.Direccion + "\n");
+        sb.append("Fecha Nacimiento: " + this.FechaNacimiento + "\n");
+        return sb.toString();
+    }
+
     public String getNumSocio() {
         return NumSocio;
     }
